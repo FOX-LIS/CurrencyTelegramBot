@@ -1,4 +1,4 @@
-package com.skillbox.cryptobot.service;
+package com.skillbox.cryptobot.services;
 
 import com.skillbox.cryptobot.client.BinanceClient;
 import lombok.extern.slf4j.Slf4j;

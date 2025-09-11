@@ -13,9 +13,7 @@ import java.util.List;
 @Service
 @Slf4j
 public class CryptoBot extends TelegramLongPollingCommandBot {
-
     private final String botUsername;
-
 
     public CryptoBot(
             @Value("${telegram.bot.token}") String botToken,
@@ -24,7 +22,6 @@ public class CryptoBot extends TelegramLongPollingCommandBot {
     ) {
         super(botToken);
         this.botUsername = botUsername;
-
         commandList.forEach(this::register);
     }
 

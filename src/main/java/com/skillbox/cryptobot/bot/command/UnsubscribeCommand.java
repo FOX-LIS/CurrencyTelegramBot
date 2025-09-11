@@ -1,5 +1,6 @@
 package com.skillbox.cryptobot.bot.command;
 
+import com.skillbox.cryptobot.services.SubscriberCRUDService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -11,10 +12,11 @@ import org.telegram.telegrambots.meta.bots.AbsSender;
  * Обработка команды отмены подписки на курс валюты
  */
 @Service
-@Slf4j
 @AllArgsConstructor
+@Slf4j
 public class UnsubscribeCommand implements IBotCommand {
-
+    private final SubscriberCRUDService subscriberCRUDService;
+    private CommandUtil commandUtil;
 
     @Override
     public String getCommandIdentifier() {
@@ -28,6 +30,15 @@ public class UnsubscribeCommand implements IBotCommand {
 
     @Override
     public void processMessage(AbsSender absSender, Message message, String[] arguments) {
-
+        subscriberCRUDService.getPriceByChatId(message.getChatId())
+                .ifPresentOrElse(
+                        price -> {
+                            commandUtil.updateSubscriber(message.getChatId(), null);
+                            commandUtil.sendMessage(absSender, message, getCommandIdentifier(),
+                                    "Подписка отменена");
+                        },
+                        () -> commandUtil.sendMessage(absSender, message, getCommandIdentifier(),
+                                "Активные подписки отсутствуют")
+                );
     }
 }
